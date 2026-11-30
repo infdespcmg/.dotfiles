@@ -1,0 +1,517 @@
+{
+  "providers": {
+    "cloudflare": {
+      "baseUrl": "https://api.cloudflare.com/client/v4/accounts/f135b4211fbb87714a91891ba5a75242/ai/run/@cf/moonshotai/kimi-k2.7-code",
+      "api": "openai-completions",
+      "apiKey": "$PI_CLOUDFLARE_API_KEY",
+      "models": [
+        {
+          "id": "@cf/moonshotai/kimi-k2.7-code",
+          "input": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "AgentRouter-Pi": {
+      "baseUrl": "https://agentrouter.org/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_AGENTROUTER_API_KEY",
+      "models": [
+        {
+          "id": "gpt-6.2-sol",
+          "name": "GPT-6.2-Sol"
+        }
+      ]
+    },
+    "agnes-ai": {
+      "baseUrl": "https://apihub.agnes-ai.com/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_AGNES_AI_API_KEY",
+      "models": [
+        {
+          "id": "agnes-3.0-flash",
+          "name":"Agnes-2.0-flash",
+          "input": ["text"],
+          "contextWindow": 262144
+        }
+      ]
+    },
+    "apinex": {
+      "baseUrl": "https://api.apinex.bond/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_APINEX_API_KEY",
+      "models": [
+        {
+          "id": "free/gpt-6-luna",
+          "name":"GPT6-Luna",
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        },
+        {
+          "id": "free/glm-5.3-flash",
+          "name":"GLM-5.3-flash",
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        },
+        {
+          "id": "free/deepseek-v4.1-flash",
+          "name":"deepseek-v4.1-flash",
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        },
+        {
+          "id": "free/deepseek-v4-pro-0813",
+          "name":"deepseek-v4-pro-0813",
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        },
+        {
+          "id": "free/mimo-v2.6-pro",
+          "name":"free/mimo-v2.6-pro",
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        },
+        {
+          "id": "free/qwen-3.8-max",
+          "name":"Qwen-3.8-max",
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        }
+      ]
+    },
+    "apmix": {
+      "baseUrl": "https://api.apmix.ai/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_APMIX_API_KEY",
+      "models": [
+        {
+          "id": "claude-sonnet-4-6-free",
+          "name":"Claude-sonnet-4-6-free",
+          "input": ["text"],
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id": "deepseek-v4-flash-free",
+          "name":"Deepseek-v4-flash-free",
+          "input": ["text"],
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        }
+      ]
+    },
+    "coarena": {
+      "baseUrl": "https://coarena.ai/api/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_COARENA_API_KEY",
+      "models": [
+        {
+          "id": "gpt-6-1-sol",
+          "name": "GPT-6.1 Sol",
+          "reasoning": true,
+          "contextWindow": 128000,
+          "maxTokens": 16384,
+          "input": ["text", "image"],
+          "thinkingLevelMap": {
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh"
+          }
+        }
+      ]
+    },
+    "larprouter": {
+      "baseUrl": "https://larprouter.com/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_LARPROUTER_API_KEY",
+      "models": [
+        {
+          "id": "deepseek-v4.1-flash",
+          "name":"Deepseek-v4.1-flash",
+          "input": ["text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        },
+        {
+          "id": "glm-5.3-flash",
+          "name":"GLM-5.3-Flash",
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        }
+      ]
+    },
+    "hcnote": {
+      "baseUrl": "https://api.hcnsec.cn/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_HCNOTE_API_KEY",
+      "models": [
+        {
+          "id": "glm-5.3",
+          "name":"GLM-5.3",
+          "reasoning":true,
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        }
+      ]
+    },
+    "oxionai": {
+      "baseUrl": "https://oxionai.com/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_OXIONAI_API_KEY",
+      "models": [
+        {
+          "id": "claude-opus-5.5",
+          "name":"Claude-Opus-5.5",
+          "reasoning":true,
+          "thinkingLevelMap":{
+            "low":"low",
+            "high":"high",
+            "xhigh":"xhigh"
+          },
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        }
+      ]
+    },
+    "9router": {
+      "baseUrl": "http://localhost:20128/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_9ROUTER_API_KEY",
+      "models": [
+        {
+          "id": "AgentRouter-openai-gateway/gpt-6.2-sol",
+          "name":"GPT-6.2-Sol",
+          "input": ["text"],
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id": "agnes/agnes-3.0-flash",
+          "name":"Agnes-3.0-flash",
+          "input": ["text"],
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id": "artbloom/claude-opus-5",
+          "name":"Claude-Opus-5",
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        },
+        {
+          "id": "gwarden/glm-5.3",
+          "name":"GLM 5.3",
+          "input": ["text"],
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id":"netraux/neo/mimo-v2.6-pro-free",
+          "input": ["text"],
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id": "nvidia/deepseek-ai/deepseek-v4.1-flash",
+          "input": ["text"],
+          "contextWindow": 262144,
+          "maxTokens": 65536
+        },
+        {
+          "id": "nvidia/moonshotai/kimi-k3.1-pro",
+          "name":"Kimi-K3.1-Pro",
+          "reasoning":true,
+          "thinkingLevelMap":{
+            "low":"low",
+            "high":"high",
+            "xhigh":"xhigh"
+          },
+          "input": ["text","image"],
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        },
+        {
+          "id": "nvidia/z-ai/glm-5.3-flash",
+          "input": [ "text"],
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        },
+        {
+          "id": "apmix/claude-sonnet-4-6-free",
+          "name":"Claude-sonnet-4-6-free:apmix",
+          "input": [ "text"],
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        }
+       ]
+    },
+    "intern-ai": {
+      "baseUrl": "https://discovery-api.intern-ai.org.cn/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_INTERN_AI_API_KEY",
+      "models": [
+        {
+          "id": "deepseek-v4-flash-0731",
+          "input": [ "text"],
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        },
+        {
+          "id": "deepseek-v4-flash-vision",
+          "input": [ "text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        },
+        {
+          "id": "deepseek-v4-pro-0813",
+          "input": [ "text"],
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        },
+        {
+          "id": "glm-5.3",
+          "input": [ "text"],
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        },
+        {
+          "id": "kimi-k2.6",
+          "input": [ "text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        }
+      ]
+    },
+    "llmrouter": {
+      "baseUrl": "https://llm-router.org/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_LLMROUTER_API_KEY",
+      "models": [
+        {
+          "id": "gpt-6.1-sol",
+          "name": "GPT-6.1-sol",
+          "reasoning":true,
+          "input": [ "text"],
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "name": "GPT-6.2-sol",
+          "reasoning":true,
+          "input": [ "text"],
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        }
+      ]
+    },
+    "nararouter": {
+      "baseUrl": "https://router.bynara.id/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_NARAROUTER_API_KEY",
+      "models": [
+        {
+          "id": "space-bunny-alpha-bynara",
+          "input": [ "text"],
+          "contextWindow": 1048576,
+          "maxTokens": 262144
+        }
+      ]
+    },
+    "numes": {
+      "baseUrl": "https://api.numes.ai/api/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_NUMES_API_KEY",
+      "models": [
+        {
+          "id": "z-ai/glm-5.3:free",
+          "name": "GLM-5.3",
+          "reasoning":true,
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        }
+      ]
+    },
+    "oneaiapikey": {
+      "baseUrl": "https://api.oneaiapikey.com/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_ONEAIAPIKEY_API_KEY",
+      "models": [
+        {
+          "id": "deepseek-deepseek-v4.1-flash:free",
+          "name":"Deepseek-v4.1-flash",
+          "reasoning":true,
+          "thinkingLevelMap":{
+            "low":"low",
+            "high":"high",
+            "xhigh":"xhigh"
+          },
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        },
+        {
+          "id": "moonshotai-kimi-k3.1-pro:free",
+          "name":"Kimi-k3.1-pro",
+          "reasoning":true,
+          "thinkingLevelMap":{
+            "low":"low",
+            "high":"high",
+            "xhigh":"xhigh"
+          },
+          "input": ["text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        },
+        {
+          "id": "qwen-qwen3.8-27b:free",
+          "name":"Qwen3.8-27b",
+          "reasoning":true,
+          "thinkingLevelMap":{
+            "low":"low",
+            "high":"high",
+            "xhigh":"xhigh"
+          },
+          "input": ["text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        },
+        {
+          "id": "web-fetch",
+          "name":"Web-Fetch",
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        },
+        {
+          "id": "web-search",
+          "name":"Web-Search",
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        }
+      ]
+    },
+    "yeta": {
+      "baseUrl": "https://platform.yeta.ai/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_YETA_API_KEY",
+      "models": [
+        {
+          "id": "deepseek-v4.1-flash-uncensored",
+          "name":"Deepseek-v4.1-flash-uncensored",
+          "reasoning":true,
+          "thinkingLevelMap":{
+            "low":"low",
+            "high":"high",
+            "xhigh":"xhigh"
+          },
+          "input": ["text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        }
+      ]
+    },
+    "river": {
+      "baseUrl": "https://api.river.ai/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_RIVER_API_KEY",
+      "models": [
+        {
+          "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "name":"Deepseek-V4.1-Flash",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "low":"low",
+            "high":"high",
+            "xhigh":"xhigh"
+          },
+          "input": ["text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 128000
+        },
+        {
+          "id": "zai-org/GLM-5.3-Flash",
+          "name":"GLM-5.3-Flash",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "low":"low",
+            "high":"high",
+            "xhigh":"xhigh"
+          },
+          "input": ["text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 128000
+        }
+      ]
+    },
+    "sandbase": {
+      "baseUrl": "https://api.sandbase.ai/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_SANDBASE_API_KEY",
+      "models": [
+        {
+          "id": "deepseek/deepseek-v4.1-flash:free",
+          "name":"Deepseek-v4.1-flash:free",
+          "input": ["text", "image"],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        }
+      ]
+    },
+    "tokenrouter": {
+      "baseUrl": "https://api.tokenrouter.com/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_TOKENROUTER_API_KEY",
+      "models": [
+        {
+          "id": "qwen/qwen3.8-max-free",
+          "name":"Qwen3.8-max-free",
+          "input": ["text"],
+          "contextWindow": 1048576,
+          "maxTokens": 65536
+        }
+      ]
+    },
+	"hf-qwen38-flash": {
+      "name": "Qwen3.8-Flash-Next (HF public)",
+      "baseUrl": "https://pnywsahxhac1qjbo.us-east-2.aws.endpoints.huggingface.cloud/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_HF_QWEN38_FLASH_API_KEY",
+      "compat": {
+        "supportsReasoningEffort": true,
+        "maxTokensField": "max_tokens"
+      },
+      "models": [{
+        "id": "Qwen/Qwen3.8-Flash-Next",
+        "name": "Qwen3.8-Flash-Next",
+        "reasoning": true,
+        "thinkingLevelMap": {
+          "off": "none",
+          "minimal": "low",
+          "low": "low",
+          "medium": "medium",
+          "high": "xhigh",
+          "xhigh": "xhigh"
+        },
+        "input": ["text", "image"],
+        "contextWindow": 262144,
+        "maxTokens": 32768,
+        "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0}
+      }]
+    }
+  }
+}

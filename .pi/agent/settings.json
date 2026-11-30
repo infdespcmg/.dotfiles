@@ -1,0 +1,95 @@
+{
+  "lastChangelogVersion": "1.7.0",
+  "defaultProvider": "hcnote",
+  "defaultModel": "glm-5.3",
+  "theme": "catppuccin-macchiato",
+  "defaultThinkingLevel": "high",
+  "subagents": {
+    "defaultProvider": "river"
+  },
+  "packages": [
+    {
+      "source": "npm:@vndv/pi-codegraph",
+      "extensions": [
+        "-extensions/codegraph.ts"
+      ]
+    },
+    {
+      "source": "git:github.com/obra/superpowers",
+      "skills": [
+        "-skills/dispatching-parallel-agents/SKILL.md",
+        "-skills/executing-plans/SKILL.md",
+        "-skills/writing-skills/SKILL.md",
+        "-skills/writing-plans/SKILL.md",
+        "-skills/verification-before-completion/SKILL.md",
+        "-skills/using-superpowers/SKILL.md",
+        "-skills/using-git-worktrees/SKILL.md",
+        "-skills/systematic-debugging/SKILL.md",
+        "-skills/subagent-driven-development/SKILL.md",
+        "-skills/requesting-code-review/SKILL.md",
+        "-skills/receiving-code-review/SKILL.md",
+        "-skills/finishing-a-development-branch/SKILL.md",
+        "-skills/test-driven-development/SKILL.md",
+        "-skills/brainstorming/SKILL.md",
+        "-skills/diagnosing-superpowers/SKILL.md"
+      ],
+      "extensions": [
+        "-.pi/extensions/superpowers.ts"
+      ]
+    },
+    {
+      "source": "git:github.com/DietrichGebert/ponytail",
+      "extensions": [
+        "-pi-extension/index.js"
+      ]
+    },
+    "npm:pi-subagents",
+    {
+      "source": "npm:@juicesharp/rpiv-ask-user-question",
+      "extensions": [
+        "+index.ts"
+      ]
+    },
+    {
+      "source": "npm:@juicesharp/rpiv-todo",
+      "extensions": [
+        "+index.ts"
+      ]
+    },
+    {
+      "source": "npm:@upstash/context7-pi",
+      "extensions": [
+        "-extensions/context7.ts"
+      ]
+    },
+    {
+      "source": "npm:pi-clarify",
+      "extensions": [
+        "-extensions/clarify.ts"
+      ]
+    },
+    "git:github.com/earendil-works/pi-review",
+    "npm:pi-skillful"
+  ],
+  "themes": [
+    "-themes/vscode-dark.json",
+    "-themes/vscode-dark-2026.json"
+  ],
+  "skills": [
+    "-skills/pandas-pro/SKILL.md"
+  ],
+  "extensions": [
+    "-extensions/pi-cloak/index.ts",
+    "+extensions/web-search/index.ts"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-skillful\",\"scope\":\"user\"}": "0.5.3"
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  }
+}
