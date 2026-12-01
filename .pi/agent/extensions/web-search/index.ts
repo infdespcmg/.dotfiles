@@ -7,7 +7,7 @@
  *   EXA_API_KEY            x-api-key header (not in the URL, so not in CDN logs)
  *   PARALLEL_API_KEY       Bearer token for Parallel MCP
  */
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI, ExtensionToolContext } from "@earendil-works/pi-coding-agent";
 import { StringEnum } from "@earendil-works/pi-ai";
 import { Type } from "typebox";
 import { lookup } from "node:dns/promises";
@@ -31,7 +31,9 @@ async function mcpCall(url: string, tool: string, args: unknown, headers: Record
 	if (!res.ok) {
 		// Include a body snippet so provider breakage (401, bot block, bad args) is diagnosable
 		const detail = (await res.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 300).trim();
-		throw new Error(`MCP request failed: HTTP ${res.status}${detail ? ` — ${detail}` : ""}`);
+		const err = new Error(`MCP request failed: HTTP ${res.status}${detail ? ` — ${detail}` : ""}`) as Error & { status?: number };
+		err.status = res.status; // lets the caller classify the failure for fallback
+		throw err;
 	}
 	const body = await res.text();
 	// SSE: keep only data: lines, take the first valid JSON payload
@@ -247,6 +249,20 @@ function selectProvider(): "exa" | "parallel" {
 	return "exa";
 }
 
+// Last-resort search via the `oneaiapikey/web-search` model when both MCP providers fail.
+// The model returns the results as textual JSON, so it is passed through verbatim.
+async function oneAiSearch(query: string, numResults: number, signal: AbortSignal | undefined, ctx: ExtensionToolContext): Promise<string> {
+	const model = ctx.modelRegistry.find("oneaiapikey", "web-search");
+	if (!model) throw new Error("oneaiapikey/web-search is not configured");
+	if (!ctx.modelRegistry.hasConfiguredAuth(model)) throw new Error("oneaiapikey/web-search has no configured auth");
+	const prompt = `Search the web and return up to ${numResults} results for the query: ${query}\nRespond with the results as JSON only.`;
+	const msg = await ctx.modelRegistry.complete(model, { messages: [{ role: "user", content: prompt, timestamp: Date.now() }] }, { signal });
+	if (msg.stopReason !== "stop") throw new Error(`stopReason=${msg.stopReason}${msg.errorMessage ? ` — ${msg.errorMessage}` : ""}`);
+	const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+	if (!text) throw new Error("empty response");
+	return text;
+}
+
 
 export default function (pi: ExtensionAPI) {
 	const turndownService = new TurndownService({
@@ -272,16 +288,31 @@ export default function (pi: ExtensionAPI) {
 			type: Type.Optional(StringEnum(["auto", "fast", "deep"] as const)),
 			contextMaxCharacters: Type.Optional(Type.Number({ description: "Max characters of content (default: 10000, max: 50000)" })),
 		}),
-		async execute(_id, params) {
+		async execute(_id, params, signal, _onUpdate, ctx) {
 			const provider = selectProvider();
+			const numResults = clamp(params.numResults, 8, 1, 60);
 			let text: string | undefined;
-			if (provider === "parallel") {
-				const key = process.env.PARALLEL_API_KEY;
-				text = await mcpCall("https://search.parallel.ai/mcp", "web_search", { objective: params.query, search_queries: [params.query] }, key ? { authorization: `Bearer ${key}` } : {}, 25_000);
-			} else {
-				const key = process.env.EXA_API_KEY;
-				const url = "https://mcp.exa.ai/mcp";
-				text = await mcpCall(url, "web_search_exa", { query: params.query, numResults: clamp(params.numResults, 8, 1, 60), livecrawl: params.livecrawl ?? "fallback", type: params.type ?? "auto", contextMaxCharacters: clamp(params.contextMaxCharacters, 10000, 500, 50_000) }, key ? { "x-api-key": key } : {}, 25_000);
+			try {
+				if (provider === "parallel") {
+					const key = process.env.PARALLEL_API_KEY;
+					text = await mcpCall("https://search.parallel.ai/mcp", "web_search", { objective: params.query, search_queries: [params.query] }, key ? { authorization: `Bearer ${key}` } : {}, 25_000);
+				} else {
+					const key = process.env.EXA_API_KEY;
+					const url = "https://mcp.exa.ai/mcp";
+					text = await mcpCall(url, "web_search_exa", { query: params.query, numResults, livecrawl: params.livecrawl ?? "fallback", type: params.type ?? "auto", contextMaxCharacters: clamp(params.contextMaxCharacters, 10000, 500, 50_000) }, key ? { "x-api-key": key } : {}, 25_000);
+				}
+			} catch (err) {
+				// A user abort or an HTTP error we do not fall back on keeps the original failure
+				if (signal?.aborted) throw err;
+				const status = (err as Error & { status?: number }).status;
+				const fallbackable = status === undefined || status === 401 || status === 403 || status === 429 || status >= 500;
+				if (!fallbackable) throw err;
+				try {
+					text = await oneAiSearch(params.query, numResults, signal, ctx);
+					return { content: [{ type: "text", text }], details: { provider: "oneaiapikey/web-search" } };
+				} catch (fb) {
+					throw new Error(`${(err as Error).message} — fallback oneaiapikey/web-search failed: ${(fb as Error).message}`);
+				}
 			}
 			return { content: [{ type: "text", text: text ?? "No search results found. Please try a different query." }], details: { provider } };
 		},
