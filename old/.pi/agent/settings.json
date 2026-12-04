@@ -1,0 +1,19 @@
+{
+  "lastChangelogVersion": "0.84.0",
+  "defaultProvider": "tokenrouter",
+  "defaultModel": "moonshotai/kimi-k3-free",
+  "theme": "vscode-dark-2026",
+  "defaultThinkingLevel": "medium",
+  "packages": [
+    "npm:pi-web-access",
+    "npm:@vndv/pi-codegraph",
+    "git:github.com/obra/superpowers",
+    "git:github.com/DietrichGebert/ponytail",
+    "npm:@hypabolic/pi-hypa",
+    "npm:pi-atelier",
+    "npm:pi-subagents",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:@upstash/context7-pi"
+  ]
+}
